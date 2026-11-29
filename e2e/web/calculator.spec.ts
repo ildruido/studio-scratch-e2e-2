@@ -59,15 +59,24 @@ test.describe("calculator", () => {
     await expect(page.locator("#people")).toHaveValue("4");
     await expect(page.getByRole("button", { name: "18%" })).toHaveAttribute("aria-pressed", "true");
 
+    // Changing a value and undoing it at once must not save the passing value.
+    await page.locator("#people").fill("65");
+    await page.locator("#people").fill("6");
+    await page.waitForTimeout(800);
+    await page.reload();
+    await expect(page.locator("#people")).toHaveValue("6");
     // A failed load must never overwrite what is saved: 20% and 6 people, then the server fails.
     await page.getByRole("button", { name: "20%" }).click();
     await page.locator("#people").fill("6");
     await expect(page.locator("#save-note")).toHaveText("Your choice is saved.");
-    await page.route("**/api/db/doc**", (route) => route.abort());
+    await page.route("**/api/db/doc**", (route) =>
+      route.request().method() === "GET" ? route.abort() : route.continue(),
+    );
     await page.reload();
     await expect(page.locator("#save-note")).toHaveText("Could not load your saved choice.");
     await page.locator("#bill").fill("10");
     await page.locator("#people").fill("3");
+    await page.getByRole("button", { name: "15%" }).click();
     await page.waitForTimeout(800);
     await page.unroute("**/api/db/doc**");
     await page.reload();

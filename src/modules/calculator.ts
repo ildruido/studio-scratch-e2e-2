@@ -77,8 +77,8 @@ export async function mount(root: HTMLElement): Promise<void> {
         : r.message;
     result.dataset.state = r.ok ? "share" : "problem";
     const choice = choiceNow();
+    clearTimeout(saveTimer); // a save planned for a value the person has since undone must not fire
     if (!canSave || !choice || JSON.stringify(choice) === lastSaved) return;
-    clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       const ok = await saveSettings(choice);
       if (ok) lastSaved = JSON.stringify(choice);
