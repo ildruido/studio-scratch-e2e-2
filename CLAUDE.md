@@ -9,21 +9,21 @@ The skills and agents in `.claude/` are the shared studio harness. They know not
 | Field | Value |
 | --- | --- |
 | App            | Tip Splitter |
-| Phase          | discovery |
+| Phase          | build |
 | Id prefix      | `TS` |
-| Stack          | TBD (decided at build start) |
+| Stack          | web |
 | User           | Someone splitting a restaurant bill with friends |
 | Repo           | https://github.com/ildruido/studio-scratch-e2e-2 (private) |
-| Release target | TBD (decided at build start) |
-| Preview target | TBD (decided at build start) |
-| Capabilities   | TBD (decided at build start) |
-| AI             | TBD (decided at build start) |
-| AI plan        | TBD (decided at build start) |
-| Access model   | TBD (decided at build start) |
-| Storage shape  | TBD (decided at build start) |
+| Release target | Render preview only (no hosting plan yet) |
+| Preview target | the Render service from `docs/PREVIEW.md` (not set up yet) |
+| Capabilities   | none (web app) |
+| AI             | off |
+| AI plan        | none |
+| Access model   | open: anyone can sign up |
+| Storage shape  | per-person documents |
 | Decision log   | `docs/discovery/decision-log.md` |
 | Owner-merged repos | `none` |
-| AI public use | TBD (decided at build start) |
+| AI public use  | not needed (AI off) |
 
 - `TBD` means "not decided yet", in `discovery` only; never a made-up value. Only the App Creator's "start building" switches Phase (`new-app`).
 - `prd-intake` records AI, Access model and Storage shape, one question at a time, with no preselected answer.
@@ -33,32 +33,18 @@ The skills and agents in `.claude/` are the shared studio harness. They know not
 
 Rules about this app's subject that every plan, prompt and diff must respect (the reviewer treats a breach as blocking).
 
-- TBD (decided at build start)
+- Share = (bill + tip) divided by the number of people, rounded up to the cent: shares never add up to less than the total.
+- Tip is a preset (15%, 18%, 20%) or a custom percentage (D-001); the number of people is at least 1.
+- Anyone can sign up (open). The last tip and group size are saved per person under `data/users/<id>/`; the page still calculates when the server or sign-in is unavailable. AI is off.
 
 ### Stack notes
 
 Skills say "the stack notes" for this list **plus** each pack's docs in `.claude/packs/<name>/` (`STACK.md`, `RELEASE.md`, `QA.md`, `REVIEW.md`). Keep only what is specific to this app.
 
-- **Build:** TBD (decided at build start)
-- **QA:** TBD (decided at build start)
-- **Release:** TBD (decided at build start)
-- **Preview:** TBD (decided at build start)
-
-## Discovery profile
-
-The discovery skills are generic: they read this section for everything about this product. Keep it current as the documents evolve (`node .claude/hooks/app-setup.mjs discovery-profile set "Row=value"`). What each row means: `.claude/packs/discovery/STACK.md`.
-
-| Field | Value |
-| --- | --- |
-| Product        | A one-page tip splitter |
-| Target users   | People splitting a restaurant bill with friends |
-| Starting idea  | `docs/discovery/starting-idea.md` (a starting point, not a fixed plan) |
-| Docs folder    | `docs/discovery/` |
-| Sign-off mode  | per artifact |
-| Exit criteria  | default |
-| Principles     | Never short the table (round shares up); one screen, no setup; remember the last choice per person, never share it |
-| Domain risks   | not set yet |
-| Prototype look and feel | not set yet |
+- **Build:** `npm run build:web` builds the site into `dist-web/`; the Node server in `server/` serves it with `/api/*` (see `.claude/packs/web/STACK.md`).
+- **QA:** `.claude/packs/web/QA.md`; browser tests run against the real server and Postgres; share maths unit-tested with fixed numbers.
+- **Release:** `.claude/packs/web/RELEASE.md`; until a hosting plan exists the release stops at the tag, with no deploy.
+- **Preview:** the Render service from `docs/PREVIEW.md`, not set up yet.
 
 ## Roles
 
@@ -71,7 +57,7 @@ The discovery skills are generic: they read this section for everything about th
 
 ## The product in one paragraph
 
-A one-page tip splitter: enter the bill, a tip and the number of people, and see each person's share. Used by people splitting a restaurant bill with friends. The one rule that matters: shares never add up to less than the total. See `docs/PRD.md` and `docs/BACKLOG.md` (finished items are archived in `docs/BACKLOG-DONE.md`; read it only to look one up).
+A one-page tip splitter: enter the bill, a tip and the number of people, and see each person's share. Used by people splitting a restaurant bill with friends. The one rule that matters: shares never add up to less than the total. See `docs/PRD.md` and `docs/BACKLOG.md` (finished items are archived in `docs/BACKLOG-DONE.md`; read it only to look one up). The discovery documents in `docs/discovery/` are history, except the decision log, which stays the app's working log.
 
 ## Stack and commands
 
