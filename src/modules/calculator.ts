@@ -58,7 +58,7 @@ export async function mount(root: HTMLElement): Promise<void> {
   // Saving starts only after a good load (saved or empty), never after a failed one, and only
   // when the tip or the people changed to a valid value.
   let canSave = false;
-  let lastSaved = "";
+  let lastSent = ""; // the last choice sent to be saved (or confirmed saved); undoing is judged against it
   let plan = 0;
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
   const choiceNow = (): Settings | null => {
@@ -78,17 +78,19 @@ export async function mount(root: HTMLElement): Promise<void> {
         : r.message;
     result.dataset.state = r.ok ? "share" : "problem";
     const choice = choiceNow();
-    if (saveTimer) plan++; // an older save finishing late must stay quiet
+    plan++; // an older save finishing late must stay quiet
     clearTimeout(saveTimer); // a save planned for a value the person has since undone must not fire
-    if (!canSave || !choice || JSON.stringify(choice) === lastSaved) {
+    if (!canSave || !choice || JSON.stringify(choice) === lastSent) {
       if (note.textContent === "Saving…") note.textContent = "";
       return;
     }
     note.textContent = "Saving…";
     const mine = ++plan;
     saveTimer = setTimeout(async () => {
+      const before = lastSent;
+      lastSent = JSON.stringify(choice);
       const ok = await saveSettings(choice);
-      if (ok) lastSaved = JSON.stringify(choice);
+      if (!ok && lastSent === JSON.stringify(choice)) lastSent = before;
       // Only the newest plan may say how it went; an older save finishing late stays quiet.
       if (mine === plan)
         note.textContent = ok ? "Your choice is saved." : "Could not save your choice.";
@@ -117,7 +119,7 @@ export async function mount(root: HTMLElement): Promise<void> {
       tipChoice = "custom";
       custom.value = saved.tip.slice(2);
     } else if (choices.includes(saved.tip)) tipChoice = saved.tip;
-    lastSaved = JSON.stringify(choiceNow());
+    lastSent = JSON.stringify(choiceNow());
   }
   canSave = loaded.state === "saved" || loaded.state === "empty";
   if (loaded.state === "unavailable" && !document.getElementById("session-bar"))

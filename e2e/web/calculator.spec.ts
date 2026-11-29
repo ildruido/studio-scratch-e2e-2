@@ -66,6 +66,18 @@ test.describe("calculator", () => {
     await page.waitForTimeout(500);
     await page.reload();
     await expect(page.locator("#people")).toHaveValue("4");
+    // Going back to the saved value while a save is still on its way must leave that value stored.
+    await page.route("**/api/db/doc**", async (route) => {
+      if (route.request().method() === "PUT") await new Promise((r) => setTimeout(r, 1200));
+      await route.continue();
+    });
+    await page.getByRole("button", { name: "20%" }).click();
+    await page.waitForTimeout(500); // the 20% save is now on its way, slowly
+    await page.getByRole("button", { name: "18%" }).click();
+    await expect(page.locator("#save-note")).toHaveText("Your choice is saved.");
+    await page.unroute("**/api/db/doc**");
+    await page.reload();
+    await expect(page.getByRole("button", { name: "18%" })).toHaveAttribute("aria-pressed", "true");
     // A failed load must never overwrite what is saved: 20% and 6 people, then the server fails.
     await page.getByRole("button", { name: "20%" }).click();
     await page.locator("#people").fill("6");
