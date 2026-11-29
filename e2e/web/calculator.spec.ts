@@ -60,11 +60,11 @@ test.describe("calculator", () => {
     await expect(page.getByRole("button", { name: "18%" })).toHaveAttribute("aria-pressed", "true");
 
     // Changing a value and undoing it at once must not save the passing value.
-    await page.locator("#people").fill("65");
-    await page.locator("#people").fill("6");
+    await page.locator("#people").fill("45");
+    await page.locator("#people").fill("4");
     await page.waitForTimeout(800);
     await page.reload();
-    await expect(page.locator("#people")).toHaveValue("6");
+    await expect(page.locator("#people")).toHaveValue("4");
     // A failed load must never overwrite what is saved: 20% and 6 people, then the server fails.
     await page.getByRole("button", { name: "20%" }).click();
     await page.locator("#people").fill("6");
