@@ -58,6 +58,16 @@ export async function requireSignIn(mode: "invite" | "open" = "invite"): Promise
   const lede = el("p", { className: "lede" });
   // Open sign-up only: switches the form between signing in and creating an account.
   const toggle = el("button", { type: "button", className: "link-button", id: "auth-toggle" });
+  // Back to the calculator without signing in.
+  const back = el(
+    "button",
+    { type: "button", className: "link-button", id: "auth-back" },
+    "Back to the calculator",
+  );
+  back.addEventListener("click", () => {
+    history.replaceState(null, "", location.pathname);
+    location.reload();
+  });
   const show = () => {
     password.minLength = creating ? 10 : 1;
     password.autocomplete = creating ? "new-password" : "current-password";
@@ -87,6 +97,7 @@ export async function requireSignIn(mode: "invite" | "open" = "invite"): Promise
     message,
     submit,
     ...(open ? [el("p", {}, toggle)] : []),
+    el("p", {}, back),
   );
   const wrap = el("main", { className: "wrap auth-wrap" }, form);
   document.body.replaceChildren(wrap);

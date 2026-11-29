@@ -10,6 +10,8 @@ test.describe("with sign-in", () => {
     await expect(page.locator("#sign-in-link")).toBeVisible();
     await page.locator("#sign-in-link").click();
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+    await page.locator("#auth-back").click();
+    await expect(page.locator("#bill")).toBeVisible();
   });
 
   test("a new person signs up and lands in the app, with no CSP violations", async ({ page }) => {

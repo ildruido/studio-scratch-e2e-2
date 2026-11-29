@@ -1,6 +1,6 @@
 // The tip splitter page: bill, tip (15, 18, 20 or custom) and people, and the share below.
-import { loadSettings, saveSettings } from "../settings";
-import { TIP_PRESETS, split } from "../split";
+import { type Settings, loadSettings, saveSettings } from "../settings";
+import { TIP_PRESETS, parsePeople, parsePercent, split } from "../split";
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -55,21 +55,34 @@ export async function mount(root: HTMLElement): Promise<void> {
     location.reload();
   });
 
+  // Saving starts only after a good load (saved or empty), never after a failed one, and only
+  // when the tip or the people changed to a valid value.
+  let canSave = false;
+  let lastSaved = "";
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  const choiceNow = (): Settings | null => {
+    const tip = tipChoice === "custom" ? custom.value : tipChoice;
+    if (parsePercent(tip) === null || parsePeople(people.value) === null) return null;
+    return { tip: tipChoice === "custom" ? `c:${custom.value}` : tipChoice, people: people.value };
+  };
   const refresh = () => {
     for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.tip === tipChoice));
     custom.hidden = tipChoice !== "custom";
     const tip = tipChoice === "custom" ? custom.value : tipChoice;
     const r = split({ bill: bill.value, tip, people: people.value });
-    result.textContent = r.ok ? `Each person pays ${r.share}` : bill.value === "" ? "" : r.message;
+    result.textContent = r.ok
+      ? `Each person pays ${r.share}`
+      : bill.value.trim() === ""
+        ? "Enter the bill to see each person's share."
+        : r.message;
     result.dataset.state = r.ok ? "share" : "problem";
+    const choice = choiceNow();
+    if (!canSave || !choice || JSON.stringify(choice) === lastSaved) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
-      const ok = await saveSettings({
-        tip: tipChoice === "custom" ? `c:${custom.value}` : tipChoice,
-        people: people.value,
-      });
-      note.textContent = ok ? "Your choice is saved." : "";
+      const ok = await saveSettings(choice);
+      if (ok) lastSaved = JSON.stringify(choice);
+      note.textContent = ok ? "Your choice is saved." : "Could not save your choice.";
     }, 300);
   };
   for (const input of [bill, people, custom]) input.addEventListener("input", refresh);
@@ -87,14 +100,19 @@ export async function mount(root: HTMLElement): Promise<void> {
   form.addEventListener("submit", (e) => e.preventDefault());
   root.append(form);
 
-  const saved = await loadSettings();
-  if (saved) {
+  const loaded = await loadSettings();
+  if (loaded.state === "saved") {
+    const saved = loaded.settings;
     people.value = saved.people;
     if (saved.tip.startsWith("c:")) {
       tipChoice = "custom";
       custom.value = saved.tip.slice(2);
     } else if (choices.includes(saved.tip)) tipChoice = saved.tip;
-  } else if (!document.getElementById("session-bar")) root.append(signIn);
+    lastSaved = JSON.stringify(choiceNow());
+  }
+  canSave = loaded.state === "saved" || loaded.state === "empty";
+  if (loaded.state === "unavailable" && !document.getElementById("session-bar"))
+    root.append(signIn);
+  if (loaded.state === "failed") note.textContent = "Could not load your saved choice.";
   refresh();
-  note.textContent = "";
 }

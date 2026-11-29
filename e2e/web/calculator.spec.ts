@@ -17,6 +17,7 @@ test.describe("calculator", () => {
 
   test("rounds up to the cent and checks the input", async ({ page }) => {
     await page.goto("/");
+    await expect(page.locator("#result")).toHaveText("Enter the bill to see each person's share.");
     await page.locator("#bill").fill("100");
     await page.getByRole("button", { name: "15%" }).click();
     await page.locator("#people").fill("3");
@@ -57,6 +58,21 @@ test.describe("calculator", () => {
     await expect(page.locator("#session-bar")).toContainText(account.email);
     await expect(page.locator("#people")).toHaveValue("4");
     await expect(page.getByRole("button", { name: "18%" })).toHaveAttribute("aria-pressed", "true");
+
+    // A failed load must never overwrite what is saved: 20% and 6 people, then the server fails.
+    await page.getByRole("button", { name: "20%" }).click();
+    await page.locator("#people").fill("6");
+    await expect(page.locator("#save-note")).toHaveText("Your choice is saved.");
+    await page.route("**/api/db/doc**", (route) => route.abort());
+    await page.reload();
+    await expect(page.locator("#save-note")).toHaveText("Could not load your saved choice.");
+    await page.locator("#bill").fill("10");
+    await page.locator("#people").fill("3");
+    await page.waitForTimeout(800);
+    await page.unroute("**/api/db/doc**");
+    await page.reload();
+    await expect(page.locator("#people")).toHaveValue("6");
+    await expect(page.getByRole("button", { name: "20%" })).toHaveAttribute("aria-pressed", "true");
 
     // A second person starts with the defaults.
     const other = await browser.newPage();

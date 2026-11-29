@@ -11,17 +11,27 @@ async function path(): Promise<string | null> {
   return id ? `data/users/${id}/settings` : null;
 }
 
-export async function loadSettings(): Promise<Settings | null> {
+/** What loading found: saved choices, nothing saved yet, nobody to save for, or a failed load. */
+export type Loaded =
+  | { state: "saved"; settings: Settings }
+  | { state: "empty" }
+  | { state: "unavailable" }
+  | { state: "failed" };
+
+/** Only "saved" and "empty" mean it is safe to save later: a failed load must never be overwritten. */
+export async function loadSettings(): Promise<Loaded> {
   try {
     const [db, p] = [await getPlatform().db(), await path()];
-    if (!db || !p) return null;
+    if (!db || !p) return { state: "unavailable" };
     const snap = await db.doc(p).get();
     const data = snap.data();
-    if (!snap.exists || !data) return null;
+    if (!snap.exists || !data) return { state: "empty" };
     const { tip, people } = data as Record<string, unknown>;
-    return typeof tip === "string" && typeof people === "string" ? { tip, people } : null;
+    return typeof tip === "string" && typeof people === "string"
+      ? { state: "saved", settings: { tip, people } }
+      : { state: "empty" };
   } catch {
-    return null;
+    return { state: "failed" };
   }
 }
 

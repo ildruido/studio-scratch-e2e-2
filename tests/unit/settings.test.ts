@@ -9,9 +9,9 @@ afterEach(() => setPlatform(nullPlatform));
 describe("saved settings", () => {
   it("saves and restores the last tip and group size for a person", async () => {
     setPlatform(fakePlatform());
-    expect(await loadSettings()).toBeNull();
+    expect(await loadSettings()).toEqual({ state: "empty" });
     expect(await saveSettings({ tip: "18", people: "4" })).toBe(true);
-    expect(await loadSettings()).toEqual({ tip: "18", people: "4" });
+    expect(await loadSettings()).toEqual({ state: "saved", settings: { tip: "18", people: "4" } });
   });
 
   it("keeps each person's settings apart", async () => {
@@ -19,17 +19,34 @@ describe("saved settings", () => {
     setPlatform({ ...base, user: fakeUser("a") });
     await saveSettings({ tip: "20", people: "6" });
     setPlatform({ ...base, user: fakeUser("b") });
-    expect(await loadSettings()).toBeNull();
+    expect(await loadSettings()).toEqual({ state: "empty" });
     setPlatform({ ...base, user: fakeUser("a") });
-    expect(await loadSettings()).toEqual({ tip: "20", people: "6" });
+    expect(await loadSettings()).toEqual({ state: "saved", settings: { tip: "20", people: "6" } });
   });
 
   it("does nothing, without failing, when nobody is signed in or there is no host", async () => {
     setPlatform(fakePlatform({ user: fakeUser(null) }));
     expect(await saveSettings({ tip: "18", people: "2" })).toBe(false);
-    expect(await loadSettings()).toBeNull();
+    expect(await loadSettings()).toEqual({ state: "unavailable" });
     setPlatform(nullPlatform);
     expect(await saveSettings({ tip: "18", people: "2" })).toBe(false);
-    expect(await loadSettings()).toBeNull();
+    expect(await loadSettings()).toEqual({ state: "unavailable" });
+  });
+
+  it("reports a failed load, and a failed load is not the same as nothing saved", async () => {
+    const base = fakePlatform();
+    const broken = {
+      ...base,
+      db: async () => ({
+        ...(await base.db())!,
+        doc: () => ({
+          get: async () => {
+            throw new Error("server error");
+          },
+        }),
+      }),
+    } as unknown as typeof base;
+    setPlatform(broken);
+    expect(await loadSettings()).toEqual({ state: "failed" });
   });
 });
