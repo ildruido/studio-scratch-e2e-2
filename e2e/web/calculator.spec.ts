@@ -62,7 +62,8 @@ test.describe("calculator", () => {
     // Changing a value and undoing it at once must not save the passing value.
     await page.locator("#people").fill("45");
     await page.locator("#people").fill("4");
-    await page.waitForTimeout(800);
+    await expect(page.locator("#save-note")).toHaveText("");
+    await page.waitForTimeout(500);
     await page.reload();
     await expect(page.locator("#people")).toHaveValue("4");
     // A failed load must never overwrite what is saved: 20% and 6 people, then the server fails.

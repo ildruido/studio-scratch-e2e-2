@@ -59,6 +59,7 @@ export async function mount(root: HTMLElement): Promise<void> {
   // when the tip or the people changed to a valid value.
   let canSave = false;
   let lastSaved = "";
+  let plan = 0;
   let saveTimer: ReturnType<typeof setTimeout> | undefined;
   const choiceNow = (): Settings | null => {
     const tip = tipChoice === "custom" ? custom.value : tipChoice;
@@ -77,12 +78,20 @@ export async function mount(root: HTMLElement): Promise<void> {
         : r.message;
     result.dataset.state = r.ok ? "share" : "problem";
     const choice = choiceNow();
+    if (saveTimer) plan++; // an older save finishing late must stay quiet
     clearTimeout(saveTimer); // a save planned for a value the person has since undone must not fire
-    if (!canSave || !choice || JSON.stringify(choice) === lastSaved) return;
+    if (!canSave || !choice || JSON.stringify(choice) === lastSaved) {
+      if (note.textContent === "Saving…") note.textContent = "";
+      return;
+    }
+    note.textContent = "Saving…";
+    const mine = ++plan;
     saveTimer = setTimeout(async () => {
       const ok = await saveSettings(choice);
       if (ok) lastSaved = JSON.stringify(choice);
-      note.textContent = ok ? "Your choice is saved." : "Could not save your choice.";
+      // Only the newest plan may say how it went; an older save finishing late stays quiet.
+      if (mine === plan)
+        note.textContent = ok ? "Your choice is saved." : "Could not save your choice.";
     }, 300);
   };
   for (const input of [bill, people, custom]) input.addEventListener("input", refresh);
