@@ -1,6 +1,8 @@
 # Backlog
 
 ## In progress
+
+## To test
 ### TS-001 Split a bill and remember my last tip and group size
 - Why: A person gets the right share in one screen and finds their usual tip and group size next time.
 - Acceptance criteria:
@@ -13,10 +15,14 @@
   - [ ] Given a second person signs in, then they do not see my saved choice.
 - Notes: Uses the web pack's server and `/api/db` through the platform layer (`data/users/<id>/settings`), sign-in `open`. Share maths in a plain module with unit tests. Browser test runs against the real server (`server/e2e/server.ts`). The starter's sign-in gate must not block the calculator: show the calculator first and offer sign-in for saving. Needs a browser test for the signed-out case. Refs D-001, D-003.
 
-## To test
-
 ## Ready
 
 ## Backlog
+### TS-002 Save choices one at a time, in order
+- Why: A slow older save must never overwrite a newer choice, and two failed saves must not confuse what is stored.
+- Acceptance criteria:
+  - [ ] Given I change the tip twice quickly on a slow connection, when both saves finish, then the newer tip is the one stored, whatever order the network delivers them in.
+  - [ ] Given two saves fail in a row, then the page still knows which value the server last confirmed.
+- Notes: found in review of TS-001 (nit, rare). Send saves one at a time and keep only the newest choice; on failure go back to the last confirmed value.
 
 ## Done
