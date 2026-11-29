@@ -41,7 +41,7 @@ export function newAccount() {
 export async function signUp(page: Page) {
   const account = newAccount();
   if (SIGN_IN_MODE === "open") {
-    await page.goto("/");
+    await page.goto("/#/signin");
     await page.getByRole("button", { name: "Create an account" }).click();
   } else await page.goto(await newInvite());
   await page.getByLabel("Email").fill(account.email);

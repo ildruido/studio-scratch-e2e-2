@@ -1,11 +1,6 @@
 # Backlog
 
 ## In progress
-
-## To test
-
-## Ready
-
 ### TS-001 Split a bill and remember my last tip and group size
 - Why: A person gets the right share in one screen and finds their usual tip and group size next time.
 - Acceptance criteria:
@@ -17,6 +12,10 @@
   - [ ] Given an empty or negative bill, a custom percentage that is empty, negative or not a number, or a group size that is not a whole number of at least 1, then no share is shown and a short message says what to fix.
   - [ ] Given a second person signs in, then they do not see my saved choice.
 - Notes: Uses the web pack's server and `/api/db` through the platform layer (`data/users/<id>/settings`), sign-in `open`. Share maths in a plain module with unit tests. Browser test runs against the real server (`server/e2e/server.ts`). The starter's sign-in gate must not block the calculator: show the calculator first and offer sign-in for saving. Needs a browser test for the signed-out case. Refs D-001, D-003.
+
+## To test
+
+## Ready
 
 ## Backlog
 
