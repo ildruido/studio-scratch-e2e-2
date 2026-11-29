@@ -56,7 +56,7 @@ The discovery skills are generic: they read this section for everything about th
 | Docs folder    | `docs/discovery/` |
 | Sign-off mode  | per artifact |
 | Exit criteria  | default |
-| Principles     | not set yet |
+| Principles     | Never short the table (round shares up); one screen, no setup; remember the last choice per person, never share it |
 | Domain risks   | not set yet |
 | Prototype look and feel | not set yet |
 
