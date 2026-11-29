@@ -62,14 +62,12 @@ export async function requireSignIn(mode: "invite" | "open" = "invite"): Promise
     password.minLength = creating ? 10 : 1;
     password.autocomplete = creating ? "new-password" : "current-password";
     submit.textContent = creating ? "Create my account" : "Sign in";
-    title.textContent = creating
-      ? "Welcome to Studio Scratch E2e 2"
-      : "Sign in to Studio Scratch E2e 2";
+    title.textContent = creating ? "Welcome to Tip Splitter" : "Sign in to Tip Splitter";
     lede.textContent = creating
       ? "Choose the email and password you will use to sign in. Your password needs at least 10 characters."
       : open
         ? "Use the email and password you chose when you joined, or create an account."
-        : "Studio Scratch E2e 2 is invite only. Use the email and password you chose when you joined.";
+        : "Tip Splitter is invite only. Use the email and password you chose when you joined.";
     toggle.textContent = creating ? "I already have an account" : "Create an account";
     message.textContent = "";
   };

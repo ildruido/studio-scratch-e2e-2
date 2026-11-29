@@ -13,7 +13,7 @@ import { loadConfig, type SignInMode } from "./config.js";
 import { migrate } from "./db.js";
 import { loadModules, type ServerModule } from "./module-loader.js";
 
-const USAGE = `Studio Scratch E2e 2 admin (run on the server, with DATABASE_URL set)
+const USAGE = `Tip Splitter admin (run on the server, with DATABASE_URL set)
 
   invite [note] [--days N]        make a one-use invite link (default ${INVITE_DAYS} days)
   reset-password <email>          set a new random password and sign the person out everywhere

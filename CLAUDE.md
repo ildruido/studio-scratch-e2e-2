@@ -14,8 +14,8 @@ The skills and agents in `.claude/` are the shared studio harness. They know not
 | Stack          | web |
 | User           | Someone splitting a restaurant bill with friends |
 | Repo           | https://github.com/ildruido/studio-scratch-e2e-2 (private) |
-| Release target | Render (web service and Postgres), not deployed in this run |
-| Preview target | none |
+| Release target | Render preview only (no hosting plan yet) |
+| Preview target | the Render service from `docs/PREVIEW.md` (not set up yet) |
 | Capabilities   | none (web app) |
 | AI             | off |
 | AI plan        | none |
@@ -43,8 +43,8 @@ Skills say "the stack notes" for this list **plus** each pack's docs in `.claude
 
 - **Build:** `npm run build:web` builds the site into `dist-web/`; the Node server in `server/` serves it with `/api/*` (see `.claude/packs/web/STACK.md`).
 - **QA:** `.claude/packs/web/QA.md`; browser tests run against the real server and Postgres; share maths unit-tested with fixed numbers.
-- **Release:** `.claude/packs/web/RELEASE.md`; in this run the release stops at the v0.1.0 tag, with no deploy.
-- **Preview:** none.
+- **Release:** `.claude/packs/web/RELEASE.md`; until a hosting plan exists the release stops at the tag, with no deploy.
+- **Preview:** the Render service from `docs/PREVIEW.md`, not set up yet.
 
 ## Roles
 

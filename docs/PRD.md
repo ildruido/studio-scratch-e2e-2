@@ -6,7 +6,7 @@ Give people splitting a restaurant bill one fair number each. Shares never add u
 
 ## Users
 
-People eating out with friends. They sign in, enter the bill, pick a tip and the group size, and read each person's share.
+People eating out with friends. They enter the bill, pick a tip and the group size, and read each person's share, signed in or not. Signing in only adds remembering their last choice.
 
 ## Scope
 
