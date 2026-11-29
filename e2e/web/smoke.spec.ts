@@ -4,10 +4,14 @@ import { SIGN_IN_MODE, signUp, watchCsp } from "./helpers";
 test.describe("with sign-in", () => {
   test.skip(SIGN_IN_MODE === "none", "the server runs with no login");
 
-  test("signed out, the page shows only the sign-in screen", async ({ page }) => {
+  test("signed out, the calculator shows with a link to sign in", async ({ page }) => {
     await page.goto("/");
+    await expect(page.locator("#bill")).toBeVisible();
+    await expect(page.locator("#sign-in-link")).toBeVisible();
+    await page.locator("#sign-in-link").click();
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
-    await expect(page.locator("#status")).toHaveCount(0);
+    await page.locator("#auth-back").click();
+    await expect(page.locator("#bill")).toBeVisible();
   });
 
   test("a new person signs up and lands in the app, with no CSP violations", async ({ page }) => {
@@ -21,7 +25,7 @@ test.describe("with sign-in", () => {
 
   test("invite-only shows no way to make an account without an invite", async ({ page }) => {
     test.skip(SIGN_IN_MODE !== "invite", "open sign-up offers it");
-    await page.goto("/");
+    await page.goto("/#/signin");
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Create an account" })).toHaveCount(0);
   });

@@ -18,9 +18,7 @@ function watchErrors(page: Page): string[] {
 }
 
 async function expectUsable(page: Page): Promise<void> {
-  await expect(
-    page.locator("#page-title").or(page.getByRole("button", { name: "Sign in" })),
-  ).toBeVisible();
+  await expect(page.locator("#page-title")).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

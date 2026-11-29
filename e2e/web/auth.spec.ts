@@ -15,6 +15,7 @@ test.describe("web app sign-in", () => {
     await expect(page.locator("#session-bar")).toContainText(account.email);
 
     await page.locator("#sign-out").click();
+    await page.locator("#sign-in-link").click();
     await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
 
     await page.getByLabel("Email").fill(account.email);
@@ -33,7 +34,7 @@ test.describe("web app sign-in", () => {
   }) => {
     const account = await signUp(page);
     const other = await browser.newPage();
-    await other.goto("/");
+    await other.goto("/#/signin");
     await other.getByLabel("Email").fill(account.email);
     await other.getByLabel("Password").fill(account.password);
     await other.getByRole("button", { name: "Sign in" }).click();
@@ -53,12 +54,13 @@ test.describe("web app sign-in", () => {
 
     // The other device is signed out: its next load shows the sign-in screen; this one is not.
     await other.reload();
-    await expect(other.getByRole("button", { name: "Sign in" })).toBeVisible();
+    await expect(other.locator("#sign-in-link")).toBeVisible();
     await other.close();
     await page.reload();
     await expect(page.locator("#session-bar")).toContainText(account.email);
 
     await page.locator("#sign-out").click();
+    await page.locator("#sign-in-link").click();
     await page.getByLabel("Email").fill(account.email);
     await page.getByLabel("Password").fill(account.password);
     await page.getByRole("button", { name: "Sign in" }).click();
