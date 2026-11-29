@@ -1,0 +1,117 @@
+{
+  "studio": "0.48.2",
+  "packs": {
+    "discovery": "0.1.2",
+    "research": "0.1.2"
+  },
+  "app": {
+    "slug": "studio-scratch-e2e-2",
+    "title": "Studio Scratch E2e 2"
+  },
+  "instructions": "bce68954c8376af0a53449b33d1f92d64580e8b84821493cc123df5cfd22c776",
+  "since": "2026-11-29",
+  "ownStarters": [],
+  "files": {
+    ".claude/agents/planner.md": "531dc24ad696590688907f2d95de636bb13fa51409d9828a526f1193a9c5c1f1",
+    ".claude/agents/qa.md": "e688c26535c99c3198547bd802d0619af78890f3b12a1ebd4aa2a71e45eb891e",
+    ".claude/agents/research-skeptic.md": "7c7531e2d9276516f72b6260493434241fa866b8920d6e21b3ff9a64c4fb9a28",
+    ".claude/agents/reviewer-deep.md": "e46b407a813454586c08925da4a95aef7755e9583e5e1030569ac048a107a512",
+    ".claude/agents/reviewer.md": "345ce1a1b5c82d92182fa24479d2abfc6a9c93ffd131e90cf9b5d4b0f86e6623",
+    ".claude/hooks/app-setup.mjs": "e7ff91070c83eca8d30f8cb27e41272957fbb6061940c7c5cac76a9cbf494b87",
+    ".claude/hooks/backlog.mjs": "868be97266648726ac35f4211ff0ffc321016efd8733a3eb80d96164127986de",
+    ".claude/hooks/check.mjs": "ef11a8ffd26b34192691a21c1927d50a32cf22ec161e10a3c66d22f10659ef98",
+    ".claude/hooks/cloud-setup.mjs": "6a856f37a92e047893486c9ee7061dcda45f29604b9459daad25b6784f32d1bd",
+    ".claude/hooks/decisions.mjs": "7fe292efa6e2abaed0a22457bcc6b2404b61c88569c8e35125f6b9b9b999788b",
+    ".claude/hooks/failure-summary.mjs": "fb3a337a5687b6783d82e93938d96df9d590487ad58103373076fa681ca19117",
+    ".claude/hooks/handoff.mjs": "993cd1f76912886a65dc9975506b360a832d009ca5bdf7b46bb6f676fbf25ef1",
+    ".claude/hooks/pre-commit": "54e4800a520596f24dba9cc538de614882ede7555ff45c083f8432402835866b",
+    ".claude/hooks/pre-push": "01cc79cfa7a1ded37f94fede42e0111ac0b2a05f2235644c7fff15e24f59b937",
+    ".claude/hooks/qa-run.mjs": "55f93a2a427549708156156e33edb53b2adaad258cdef51f242cb8831a7f434e",
+    ".claude/hooks/review-precheck.mjs": "9ff63cfefcfa0470175c50d7007ed390f600cbea9b8f8ad78bf03b8044c3d061",
+    ".claude/hooks/verdict.mjs": "c9f329717a385aa6c891ab1acbdbcef0e7317ae7851616564dbe7d5a4a04ba85",
+    ".claude/packs/discovery/STACK.md": "31ad37848ae82103b739edef9ee37f0857b5cba9954fd14a5eaeaa623f4bf048",
+    ".claude/packs/discovery/WORKFLOW.md": "d34e0b2b9a56a08ea4f43245218ef3ae429c58443a8ffba877f521caee1d344a",
+    ".claude/packs/discovery/exit-criteria.md": "a85d9e1e1b40734b7de8d1483ad74eac85da539e6aa95f8283b69d22259fab25",
+    ".claude/packs/research/FRAMEWORK.md": "062baac7794ade2f9fb8fee6dc80953752007468e0990ffe05b58b2009d912c5",
+    ".claude/packs/research/STACK.md": "2513b8d1d0a9cb0075a1239013c68a7e1d679f0da9e2ddb644c111d11502fd66",
+    ".claude/packs/research/competitor-entry-template.md": "038a2f44ee8a3d36c84c856dcb20111c67834105109cf8eaca8ed79f3498e6f0",
+    ".claude/packs/research/protocol-template.md": "fbe71f307a1a974343c88ea6c12b5815ea80c04351dcd56f9a6e4b0a75c414bf",
+    ".claude/packs/research/report-template.md": "02c1c0d36fd923a7317ccf8eb838590f80672caaaf53fec2ea55abd3d112adc2",
+    ".claude/packs/research/sizing-sheet-template.md": "6c630fdc9bbe6b90c583bb116cf4d1f82de782e24381734f6c0af47a97cd0fbb",
+    ".claude/packs/research/studies.mjs": "9fbf70630eae353ed3e32e7ff0b3537e33a1886611e7a5a6a2659c9667b1e7e0",
+    ".claude/skills/architecture-handoff/SKILL.md": "f6f4d8d68d06e0720a103c0335de994bb9fb444eda749aaa43af77dd9c8a39d7",
+    ".claude/skills/build-feature/SKILL.md": "31ab8a4acc5f152443a6610816dc8e2c917e62f9c2f95188987ab8b9ad610a36",
+    ".claude/skills/build-feature/merge.md": "b178b921cb48af33f75c2e2cecc483b8d16eb5c2528e0f553a4898625a3927c2",
+    ".claude/skills/discovery-interview/SKILL.md": "a34c660cc455e77ae576aaff5ae227f33b58127b8bbd0693368cecf695bc70f0",
+    ".claude/skills/discovery-interview/constraints.md": "3c51108352bd6e4c48e88236aa67e9701e5fe071dbea988c071b5a9dbebae5a3",
+    ".claude/skills/discovery-interview/foundation.md": "e61971ec655abae4cc5a6064fc5ec944bfa2d364e1248ba3927fc901fb80bab4",
+    ".claude/skills/discovery-interview/mvp-roadmap.md": "eb66014fe63361f5fdc8dd3e257bdc4c2cce6eb5aace3a0dce3f0f3db8d6333f",
+    ".claude/skills/discovery-interview/personas.md": "32b4618fa975b35d914c7b20588fb6a117e7ffb3c952a9435e5c4dff1302c276",
+    ".claude/skills/discovery-interview/success-metrics.md": "c072d8a6daf548378cf15aa85ccd16b6548232d1682335c964ab18c60ec7cb14",
+    ".claude/skills/exit-gate/SKILL.md": "de77bdf98731ab16d06044044c550d3fbf6509e1425f30607ca58bfe906d0e92",
+    ".claude/skills/harness-idea/SKILL.md": "c8e44743c7ea5d00a6a54e44dbb55726da0e743681d5d6beb5add12a3fe51ea3",
+    ".claude/skills/harness-idea/dup-search.mjs": "b7372a1d298619f5b7c667e0b2539e4acb86d0205df3cff69e92bd0571a34e4d",
+    ".claude/skills/harness-idea/idea-file.mjs": "fe13d7c33c6bf5688461e966be91e81294a8098a62c348f8390295df4b521695",
+    ".claude/skills/harness-sync/SKILL.md": "bf649619e20e25bb5c5d1d074f37a795abd3ae4af7e44dd7c53470cc6278efeb",
+    ".claude/skills/harness-sync/add-pack.md": "df8397885c25cd88c9a827e9a72ecaa9229a3854fb66d507216f4d5718b422d5",
+    ".claude/skills/harness-sync/harness.md": "bc75c090a9aef20a738e886fc30c41d947c120677d642cece5abcfab386c6ccc",
+    ".claude/skills/harness-sync/sync-notes.md": "c85139f1aa3cde503285e5f653955c7d0006955261b3f3aaff1d8f17ed17e487",
+    ".claude/skills/migrate-app/SKILL.md": "3120d99b176210272a14175989d27b33277c7d7b1aee96135fadd5b64666d340",
+    ".claude/skills/new-app/SKILL.md": "5a7c7276b6b61581ba5096efb049ab2ab31ab6f4ab3bbf58080c789e349cf8d5",
+    ".claude/skills/new-app/discovery.md": "98d2bd8d9846254dd0f452cb3970cfe5062547b30156569ba26cfa60117e618d",
+    ".claude/skills/new-app/static-site.md": "cd3ad9441c6ca197344621177bd70e48a46e060c9be634d0145ec1ef61b50b38",
+    ".claude/skills/prd-intake/SKILL.md": "def8be72d7c7f9950692d32e33ed5d215d45317973bf54749a6d6042186d2139",
+    ".claude/skills/prd-intake/features.md": "bb7eba6f58053e8216c0b15d449a191553b838bc5a5f3a645a45c6561a5359ce",
+    ".claude/skills/prd-intake/from-discovery.md": "e7a301e801be2302581572925a5ae31fb034d9214e6157a755269997f55c2118",
+    ".claude/skills/prototype/SKILL.md": "c706928168b9e822f4c03ad21b981b64c1f12205eb7bc9f6fa8bfc3355956816",
+    ".claude/skills/prototype/design-alternatives.md": "44335cdc2c241472c163c647759dfd1581605bffb74831a2b817aea61fce7d36",
+    ".claude/skills/release/SKILL.md": "0bd7285215a9255dd8ee8e1fb7a4b62a48856f262d8d0fbbeba0b464d895d43e",
+    ".claude/skills/release/gates.md": "fcf8d616bb30324d772732862d415bd8da532a3745d053af73f9998a402497e3",
+    ".claude/skills/research/SKILL.md": "563ccced0d1ed335d15c60748393fd3e8e00eba3e684da19c8c95816d6c61621",
+    ".claude/skills/research/competitive-analysis.md": "873c37ace8a4b20f858ed9c7c42e84130914d2f92cc46d7d5d3983788cc83dfa",
+    ".claude/skills/research/competitor-scan.md": "816880fbf94978ea74c2dffe039e4fb67235402429cc628400a2699b6a3aafa7",
+    ".claude/skills/research/external-research.md": "d3702946efbb7335dd7101a434b28af607d7860f1db9d55aed97ff9fccfbfdbd",
+    ".claude/skills/research/market-size.md": "579f0d8a9d5d56780919637127ec3e8c0527c0fbb22b02dbb0cc47dc2491cc60",
+    ".claude/skills/research/user-reality-check.md": "a2b8fac5d47a667e31af813ca3c80055fb32b79d6cca541c899a6bb0bd4cd31a",
+    ".claude/skills/riskiest-hypotheses/SKILL.md": "03762352dae0cf56bf685e3020e09cc3ecc48c1eb2a7b9cfe642d4c2ccb31e54",
+    ".claude/skills/test-handoff/SKILL.md": "4aabe7cb34b3e2f6c9da2d86eeda8a9f7e563ba681f68f11fb589bb0dd722a80",
+    ".claude/studio/studio-sync.mjs": "421814b45698d2a1dd39adc607f71415e7502f879899489c40a58ef0494bf833"
+  },
+  "starters": {
+    ".github/workflows/harness.yml": {
+      "pack": "base",
+      "installed": "63f65fbd1a050155d5eb18d204b9a227c2256092b5d30f38976ffbe020bb9e8a",
+      "seen": "63f65fbd1a050155d5eb18d204b9a227c2256092b5d30f38976ffbe020bb9e8a"
+    },
+    ".nvmrc": {
+      "pack": "base",
+      "installed": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "seen": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56"
+    },
+    "docs/discovery/decision-log.md": {
+      "pack": "discovery",
+      "installed": "41e5e4dd7beb2bf4b6c089d8d3b866a3fdcdd1e2d5bc96e5c4d2dc63e7571984",
+      "seen": "41e5e4dd7beb2bf4b6c089d8d3b866a3fdcdd1e2d5bc96e5c4d2dc63e7571984"
+    },
+    "docs/discovery/prototypes.md": {
+      "pack": "discovery",
+      "installed": "62b19e3438d6e8aa29f6ee37e7d39251f1911a432a62902a15955e0fea801cda",
+      "seen": "62b19e3438d6e8aa29f6ee37e7d39251f1911a432a62902a15955e0fea801cda"
+    },
+    "docs/discovery/starting-idea.md": {
+      "pack": "discovery",
+      "installed": "3bf79099ff83e0f4db5d5b8fee695a5f56f5e4fa89b899ff7e71d230ebfcbf76",
+      "seen": "3bf79099ff83e0f4db5d5b8fee695a5f56f5e4fa89b899ff7e71d230ebfcbf76"
+    },
+    "docs/discovery/status.md": {
+      "pack": "discovery",
+      "installed": "4b6e941d10b1ff0dcf335a294777bb6c73c788571af2e2b0d78b9b7b4f50846f",
+      "seen": "4b6e941d10b1ff0dcf335a294777bb6c73c788571af2e2b0d78b9b7b4f50846f"
+    },
+    "docs/research/studies.md": {
+      "pack": "research",
+      "installed": "15f3c01314409959c3048613a45f58ec9207ec4a916440c8041d4dcd2aa10c8f",
+      "seen": "15f3c01314409959c3048613a45f58ec9207ec4a916440c8041d4dcd2aa10c8f"
+    }
+  }
+}
